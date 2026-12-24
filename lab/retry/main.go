@@ -16,6 +16,7 @@ import (
 	"retrylab/internal/api"
 	"retrylab/internal/core"
 	"retrylab/internal/platform"
+	"retrylab/internal/ratelimit"
 )
 
 type realDice struct{}
@@ -39,10 +40,10 @@ func main() {
 
 	// A Pay click can mean up to 5 requests (4 attempts + a summary), so allow
 	// 4 req/s sustained and bursts of 60 per visitor. Humans won't notice; scripts will.
-	limiter := platform.NewRateLimiter(240, 60)
+	limiter := ratelimit.New(240, 60)
 	var handler http.Handler = mux
 	handler = platform.LimitBody(4<<10, handler)
-	handler = limiter.Middleware(handler)
+	handler = platform.RateLimit(limiter.Allow, handler)
 	handler = platform.CORS(origins, handler)
 	handler = platform.Log(logger, handler)
 
@@ -70,6 +71,20 @@ func main() {
 				if n := svc.Sweep(ctx); n > 0 {
 					logger.Info("swept sessions", "removed", n)
 				}
+			}
+		}
+	}()
+
+	// Idle clients are forgotten so the limiter can't grow forever.
+	go func() {
+		t := time.NewTicker(5 * time.Minute)
+		defer t.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case now := <-t.C:
+				limiter.Forget(now.Add(-10 * time.Minute))
 			}
 		}
 	}()
