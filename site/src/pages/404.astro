@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<Base title="Not found">
+  <PageIntro
+    eyebrow="404"
+    title="This page timed out. Permanently."
+    lede="Either it never existed, or it did and the reply got lost. Retrying won't help this time, I checked."
+  />
+  <p class="back"><a class="pill pill--solid lift" href="/">Take me home</a></p>
+</Base>
+
+<style>
+  .back { padding-bottom: 4rem; }
+</style>

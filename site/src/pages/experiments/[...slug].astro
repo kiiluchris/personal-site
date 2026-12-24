@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import MarginNote from '../../components/MarginNote.astro';
+import RetryPlayground from '../../components/RetryPlayground.svelte';
+import { sortedExperiments } from '../../lib/content';
+import { LAB_URL } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const items = await sortedExperiments();
+  return items.map((exp) => ({ params: { slug: exp.id }, props: { exp } }));
+}
+
+const { exp } = Astro.props;
+const { Content } = await render(exp);
+const status = exp.data.status.replaceAll('-', ' ');
+---
+
+<Base title={exp.data.title} description={exp.data.blurb}>
+  <PageIntro
+    eyebrow={`<a href="/experiments/">← the messy drawer</a> · ${status} · ${exp.data.stack}`}
+    title={exp.data.title}
+    lede={exp.data.blurb}
+  />
+
+  {exp.data.playground === 'retry' && (
+    <div class="playground">
+      <RetryPlayground client:visible labUrl={LAB_URL} />
+    </div>
+  )}
+
+  <section class="section writeup" aria-label="Write-up">
+    <div class="prose">
+      <Content components={{ MarginNote }} />
+    </div>
+    {exp.data.repo && <p><a href={exp.data.repo}>Read the code →</a></p>}
+  </section>
+</Base>
+
+<style>
+  .playground { padding-bottom: 3rem; }
+  .writeup .prose { position: relative; max-width: 45rem; }
+  .writeup .prose :global(h2) { font-size: 1.625rem; margin: 1.5rem 0 0.5rem; }
+  .writeup .prose :global(p) { margin: 0 0 1.1rem; }
+  .writeup .prose :global(:not(pre) > code) { padding: 0.1em 0.35em; border-radius: 4px; background: var(--code-bg); font-size: 0.9em; }
+</style>

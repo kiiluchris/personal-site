@@ -1,0 +1,29 @@
+# Fly.io config for the retry lab. Deploy from this folder: `fly deploy`.
+app = "kiilu-lab-retry"        # must be unique on Fly; change it if taken
+primary_region = "jnb"         # Johannesburg, nearest to Nairobi. Check `fly platform regions`.
+
+[env]
+  ALLOWED_ORIGINS = "https://kiilu.dev"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"  # sleep when nobody is playing
+  auto_start_machines = true   # wake on the next request
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    grace_period = "5s"
+    interval = "30s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "2s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

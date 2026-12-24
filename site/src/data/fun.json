@@ -1,0 +1,22 @@
+{
+  "roles": [
+    "backend engineer",
+    "professional worrier about duplicate payments",
+    "person who reads the retry docs for fun",
+    "Go developer with a Rust side quest",
+    "connoisseur of well-behaved timeouts"
+  ],
+  "truths": [
+    "The network is reliable. (It is not.)",
+    "Retries are optimism with a backoff.",
+    "A timeout is a thriller with the last page torn out.",
+    "Exactly-once delivery is a promise. Idempotency is how you keep it.",
+    "There are two hard problems in distributed systems: 2. exactly-once delivery, 1. guaranteed order, 2. exactly-once delivery."
+  ],
+  "ballNotes": [
+    "Nice shot.",
+    "Two in a row. Rally!",
+    "Okay, you can stop now. (You can keep going.)",
+    "This is the whole game. I respect your commitment."
+  ]
+}

@@ -1,0 +1,37 @@
+---
+title: "Exactly-once-ish: 700k transactions a week and a healthy fear of timeouts"
+date: 2027-01-15
+summary: Why a timeout tells you nothing, and how idempotency keys turn "maybe" back into "definitely".
+tags: [idempotency, go, fintech]
+draft: true # flip to false when it's ready
+---
+
+{/* This is a sample post to show the layout. Everything marked DRAFT is a placeholder for your words. */}
+
+[DRAFT] A request times out. Did the tax authority record the invoice, or not? The timeout won't tell you. It's the most honest answer a network can give: "I don't know."
+
+[DRAFT] So you retry. And if the first request did land, you've now reported the same sale twice. Multiply by a few hundred thousand transactions a week and "rare" becomes "Tuesday".
+
+<MarginNote top="0">This one has a code block. Don't worry, it's short. Like a good stand-up.</MarginNote>
+
+## The trick: make retrying boring
+
+[DRAFT] Give every submission a key that stays the same across retries. Remember what happened the first time. If you see the key again, replay the result instead of doing the work again.
+
+```go
+func (s *Submitter) Submit(ctx context.Context, inv Invoice) error {
+	key := inv.IdempotencyKey() // same invoice, same key, every retry
+	if res, ok := s.store.Get(ctx, key); ok {
+		return res.Err // already sent: replay, don't resend
+	}
+	err := s.authority.Send(ctx, inv, key)
+	s.store.Put(ctx, key, Result{Err: err})
+	return err
+}
+```
+
+> Exactly-once delivery is a promise. Idempotency is how you keep it.
+
+[DRAFT] … the rest of the post: where the key comes from, how long to remember it, and what happens when the store itself is the thing that fails.
+
+<MarginNote top="0">Try it yourself: the [retry playground](/experiments/retry-playground/) is this paragraph, but with buttons.</MarginNote>

@@ -1,0 +1,26 @@
+name: Deploy retry lab
+
+on:
+  push:
+    branches: [main]
+    paths: ['lab/retry/**']
+  workflow_dispatch:
+
+concurrency: lab-retry-deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab/retry
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: lab/retry/go.mod
+      - run: go test ./...   # don't ship a lab that fails its own spec
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      - run: flyctl deploy --remote-only
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

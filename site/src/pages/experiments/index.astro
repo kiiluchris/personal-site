@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import MarginNote from '../../components/MarginNote.astro';
+import ExperimentFilter from '../../components/ExperimentFilter.svelte';
+import { sortedExperiments } from '../../lib/content';
+
+const items = (await sortedExperiments()).map((e) => ({
+  href: `/experiments/${e.id}/`,
+  title: e.data.title,
+  status: e.data.status,
+  stack: e.data.stack,
+  blurb: e.data.blurb,
+}));
+---
+
+<Base title="Experiments" description="Small things built to understand bigger things.">
+  <PageIntro
+    eyebrow="/experiments"
+    title="The messy drawer"
+    lede="Small things I build to understand bigger things. Some run right here in your browser. Some are half-built. Some are me learning in public, mistakes included."
+  >
+    <MarginNote top="4.5rem">Half-built is a feature. It means you get to watch me get it wrong first.</MarginNote>
+  </PageIntro>
+  <ExperimentFilter client:idle items={items} />
+</Base>

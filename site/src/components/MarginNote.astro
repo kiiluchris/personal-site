@@ -1,0 +1,53 @@
+---
+// The wise fool in the margin: a silly-looking aside that makes a fair point.
+// Wide screens: in the right margin. Narrow screens: a small toggle under the text.
+// Place it inside a block with `position: relative` (sections, headers and posts already are).
+interface Props {
+  top?: string;
+}
+const { top = '3.5rem' } = Astro.props;
+---
+
+<aside class="mn mn--wide" aria-label="Aside" style={`top: ${top}`}>
+  <span aria-hidden="true">← </span><slot />
+</aside>
+<details class="mn mn--narrow">
+  <summary>an aside</summary>
+  <aside aria-label="Aside"><slot /></aside>
+</details>
+
+<style>
+  .mn {
+    color: var(--note);
+  }
+  .mn aside,
+  .mn--wide {
+    font-family: 'Caveat', cursive;
+    font-weight: 500;
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+  .mn--wide {
+    display: none;
+    position: absolute;
+    left: calc(100% + 2.5rem);
+    width: 14rem;
+    transform: rotate(-2deg);
+  }
+  .mn--narrow {
+    font-size: 0.95rem;
+  }
+  .mn--narrow summary {
+    cursor: pointer;
+    padding-block: 0.6rem;
+    font-weight: 500;
+  }
+  @media (min-width: 84rem) {
+    .mn--wide {
+      display: block;
+    }
+    .mn--narrow {
+      display: none;
+    }
+  }
+</style>

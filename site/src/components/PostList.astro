@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { readingTime, formatDate } from '../lib/reading';
+
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  compact?: boolean;
+}
+const { posts, compact = false } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <p class="muted">The first post is still brewing. Good things, slow kettles.</p>
+) : (
+  <ul class:list={['posts', { 'posts--compact': compact }]}>
+    {posts.map((post) => (
+      <li>
+        <a href={`/thoughts/${post.id}/`}>
+          <span class="posts__top">
+            <span class="posts__title">{post.data.title}{post.data.draft && <span class="draft"> (draft)</span>}</span>
+            {compact
+              ? <span class="muted small">{readingTime(post.body).label}</span>
+              : <time class="muted small" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>}
+          </span>
+          {!compact && <span class="muted">{post.data.summary}</span>}
+          {!compact && <span class="muted small">{readingTime(post.body).label}</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  .posts { margin: 0; padding: 0; list-style: none; }
+  .posts a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .posts a:hover .posts__title { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .posts--compact a { padding-block: 0.75rem; }
+  .posts__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+  .posts__title { font-weight: 500; }
+  .posts:not(.posts--compact) .posts__title { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-weight: 700; font-size: 1.375rem; line-height: 1.25; }
+  .small { font-size: 0.875rem; }
+  .draft { color: var(--note); font-weight: 500; }
+</style>

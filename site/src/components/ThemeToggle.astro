@@ -1,0 +1,50 @@
+---
+// A light switch. Plain JS, no framework: it has to work on every page, instantly.
+---
+
+<button type="button" class="theme-toggle pill" data-theme-toggle>
+  <span class="theme-toggle__moon" aria-hidden="true"></span>
+  <span data-theme-label>lights off</span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const current = () =>
+    root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+  function render() {
+    const dark = current() === 'dark';
+    document.querySelectorAll<HTMLElement>('[data-theme-label]').forEach((el) => {
+      el.textContent = dark ? 'lights on' : 'lights off';
+    });
+  }
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch (e) {}
+      render();
+    });
+  });
+
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+  render();
+</script>
+
+<style>
+  .theme-toggle {
+    gap: 0.5rem;
+    padding: 0 0.85rem;
+    font-size: 0.875rem;
+  }
+  .theme-toggle__moon {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: inset -4px -1px 0 0 var(--bg);
+  }
+</style>

@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MarginNote from '../../components/MarginNote.astro';
+import { publishedPosts } from '../../lib/content';
+import { readingTime, formatDate } from '../../lib/reading';
+import { SITE } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, older: posts[i + 1], newer: posts[i - 1] },
+  }));
+}
+
+const { post, older, newer } = Astro.props;
+const { Content } = await render(post);
+const { label } = readingTime(post.body);
+---
+
+<Base title={post.data.title} description={post.data.summary} narrow>
+  <article aria-labelledby="post-h" class="post">
+    <header class="post__head">
+      <a href="/thoughts/">← all thoughts</a>
+      <h1 id="post-h">{post.data.title}</h1>
+      <p class="muted meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · {label}
+        {post.data.draft && <strong class="draft"> · draft, only visible locally</strong>}
+      </p>
+    </header>
+    <div class="prose">
+      <Content components={{ MarginNote }} />
+    </div>
+    <footer class="post__foot">
+      <p class="muted">
+        Spotted a mistake? <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('About: ' + post.data.title)}`}>Email me</a>.
+        I'll fix it and thank you by name, which is the closest thing this site has to a bug bounty.
+      </p>
+      <nav aria-label="More posts" class="post__nav">
+        {older ? <a href={`/thoughts/${older.id}/`}>← {older.data.title}</a> : <span />}
+        {newer && <a href={`/thoughts/${newer.id}/`}>{newer.data.title} →</a>}
+      </nav>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .post__head { position: relative; display: flex; flex-direction: column; gap: 0.9rem; padding-block: 3.5rem 2.25rem; }
+  .post__head h1 { margin: 0; font-size: clamp(2.25rem, 5.5vw, 3.5rem); line-height: 1.08; letter-spacing: -0.03em; }
+  .meta { margin: 0; font-size: 0.95rem; }
+  .draft { color: var(--note); }
+  .prose {
+    position: relative;
+    font-size: 1.125rem;
+    line-height: 1.75;
+    padding-bottom: 3rem;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .prose :global(h2) { margin: 2.5rem 0 0.75rem; font-size: 1.75rem; }
+  .prose :global(h3) { margin: 2rem 0 0.5rem; font-size: 1.35rem; }
+  .prose :global(p) { margin: 0 0 1.25rem; }
+  .prose :global(blockquote) {
+    margin: 1.5rem 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--note);
+    font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    font-size: 1.5rem;
+    line-height: 1.35;
+  }
+  .prose :global(:not(pre) > code) { padding: 0.1em 0.35em; border-radius: 4px; background: var(--code-bg); font-size: 0.9em; }
+  .prose :global(img) { max-width: 100%; height: auto; border-radius: 12px; }
+  .post__foot { display: flex; flex-direction: column; gap: 1.1rem; padding-block: 2rem 1.5rem; }
+  .post__foot p { margin: 0; }
+  .post__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+</style>

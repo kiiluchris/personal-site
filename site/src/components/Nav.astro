@@ -1,0 +1,46 @@
+---
+import { NAV } from '../lib/site';
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => href !== '/#about' && path.startsWith(href);
+---
+
+<nav aria-label="Main" class="nav">
+  <a href="/" class="nav__name">chris ndeti</a>
+  <div class="nav__links">
+    {NAV.map(({ label, href }) => (
+      <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>{label}</a>
+    ))}
+    <ThemeToggle />
+  </div>
+</nav>
+
+<style>
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.75rem;
+  }
+  .nav__name {
+    font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.4rem;
+    font-size: 0.95rem;
+  }
+  .nav__links a[aria-current='page'] {
+    color: var(--ink);
+    text-decoration-thickness: 3px;
+  }
+</style>

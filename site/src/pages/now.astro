@@ -1,0 +1,39 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MarginNote from '../components/MarginNote.astro';
+import { formatMonth } from '../lib/reading';
+
+const now = await getEntry('pages', 'now');
+if (!now) throw new Error('Missing src/content/pages/now.md');
+const { Content } = await render(now);
+---
+
+<Base title="Now" description="What Chris Ndeti is doing now." narrow>
+  <PageIntro
+    eyebrow={`/now · updated ${formatMonth(now.data.updated)}`}
+    title="What I'm doing now"
+    lede="The short version of my life this month. If the date above feels old, I'm busy, not gone. Nudge me."
+  >
+    <MarginNote top="4.5rem">Updated monthly. In theory. Like all documentation.</MarginNote>
+  </PageIntro>
+  <div class="prose now">
+    <Content components={{ MarginNote }} />
+  </div>
+  <p class="muted credit">This is a <a href="https://nownownow.com/about">now page</a>. You should make one.</p>
+</Base>
+
+<style>
+  .now :global(h2) {
+    position: relative;
+    margin: 0;
+    padding-top: 2.5rem;
+    border-top: 1.5px solid var(--ink);
+    font-size: 1.625rem;
+  }
+  .now :global(h2:first-child) { margin-top: 0; }
+  .now :global(ul) { margin: 1rem 0 2.5rem; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .now { position: relative; }
+  .credit { padding-block: 0.5rem 3rem; font-size: 0.95rem; }
+</style>

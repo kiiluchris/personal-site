@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import PostList from '../../components/PostList.astro';
+import MarginNote from '../../components/MarginNote.astro';
+import { publishedPosts } from '../../lib/content';
+
+const posts = await publishedPosts();
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
+---
+
+<Base title="Thoughts" description="Long-form notes on systems that fail politely.">
+  <PageIntro
+    eyebrow="/thoughts"
+    title="Thoughts"
+    lede="Long-form notes about systems that fail politely, and the occasional one that doesn't. Written slowly, published occasionally."
+  >
+    <MarginNote top="4.5rem">Publishing schedule: when the post is done. Not a minute sooner.</MarginNote>
+  </PageIntro>
+
+  {posts.length === 0 && <PostList posts={[]} />}
+  {years.map((year) => (
+    <section class="section" aria-labelledby={`y-${year}`}>
+      <h2 id={`y-${year}`}>{year}</h2>
+      <PostList posts={posts.filter((p) => p.data.date.getFullYear() === year)} />
+    </section>
+  ))}
+
+  <p class="muted rss">Prefer a feed reader? <a href="/rss.xml">Subscribe via RSS</a>. Yes, people still do that. Good people.</p>
+</Base>
+
+<style>
+  .rss { padding-block: 0.5rem 3rem; font-size: 0.95rem; }
+</style>
