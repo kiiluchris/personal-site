@@ -54,6 +54,7 @@ A playable one also sets `playground:` to a Svelte component registered in
 2. Root directory `site`, build command `npm run build`, output directory `dist`.
 3. Environment variable `PUBLIC_LAB_URL` = `https://lab.kiilu.dev` (leave it out until the lab is deployed;
    the playground runs in the browser meanwhile).
+   Changing domain later? Set `SITE_URL` here too. It defaults to `https://kiilu.dev`.
 4. Custom domains → add `kiilu.dev` (and `www.kiilu.dev` with a redirect).
 
 Every push to `main` then rebuilds the site, and every pull request gets a preview URL.
