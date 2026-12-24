@@ -21,7 +21,7 @@ lede: Senior Software Developer at Pesapal, building a FastAPI ledger on the sid
 
 ## Say hi
 
-- [Drop me a line](mailto:[YOUR EMAIL]).
+- [Drop me a line](mailto:chris@kiilu.dev).
 
 ## Off the clock
 

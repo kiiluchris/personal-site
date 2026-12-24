@@ -48,7 +48,6 @@ A playable one also sets `playground:` to a Svelte component registered in
 
 ## Before going live
 
-- [ ] Replace `[YOUR EMAIL]` and `[YOUR GITHUB URL]` in `site/src/lib/site.ts` and `site/src/content/pages/now.md`
 - [ ] Add your CV as `site/public/cv.pdf`
 - [ ] Rewrite the `[DRAFT]` copy, and any joke that doesn't sound like you
 - [ ] Write `lab/retry/internal/core` (see `lab/retry/README.md`)

@@ -3,9 +3,9 @@ export const SITE = {
   title: 'Chris Ndeti: backend engineer in Nairobi',
   description:
     'Chris Ndeti builds Go services and distributed systems that move money and keep their promises. Experiments, notes and the occasional thing broken on purpose.',
-  email: '[YOUR EMAIL]',
+  email: 'chris@kiilu.dev',
   linkedin: 'https://linkedin.com/in/kiilundeti',
-  github: '[YOUR GITHUB URL]',
+  github: 'https://github.com/kiiluchris',
   cv: '/cv.pdf',
 };
 
