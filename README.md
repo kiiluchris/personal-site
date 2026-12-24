@@ -50,7 +50,7 @@ A playable one also sets `playground:` to a Svelte component registered in
 
 - [ ] Add your CV as `site/public/cv.pdf`
 - [ ] Rewrite the `[DRAFT]` copy, and any joke that doesn't sound like you
-- [ ] Write `lab/retry/internal/core` (see `lab/retry/README.md`)
+- [ ] Write `lab/retry/internal/core` and `lab/retry/internal/ratelimit` (see `lab/retry/README.md`)
 
 ## Deploy
 

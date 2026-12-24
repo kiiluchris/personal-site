@@ -2,18 +2,22 @@
 
 The Go service behind the [retry playground](https://kiilu.dev/experiments/retry-playground/).
 
-## Who wrote what
+## Who writes what
 
-- **`internal/core`**: the interesting part, yours to write: sessions, idempotency keys, chaos, expiry.
-  The tests in `core_test.go` are the spec. They fail until you implement `core.go`.
-- **Everything else**: plumbing. HTTP handlers (`internal/api`), rate limiting, CORS, body limits and
-  logging (`internal/platform`), and `main.go`. Standard library only, no dependencies.
+Follows the [lab rule](../CLAUDE.md): Chris writes anything with a decision in it, the agent writes the plumbing.
+
+- **`internal/core`** (Chris): sessions, idempotency keys, chaos, expiry.
+- **`internal/ratelimit`** (Chris): how many requests each visitor gets.
+- **Everything else** (agent): HTTP handlers (`internal/api`), CORS, body limits and logging
+  (`internal/platform`), `main.go`, Docker, Fly and CI. Standard library only, no dependencies.
+
+The `_test.go` files are the spec. They fail until the code is written.
 
 ## Run it
 
 ```sh
-go test ./...                     # the spec (fails until core is done)
-go test -race ./internal/core     # once you write the concurrency test
+go test ./...                     # the spec (fails until both packages are done)
+go test -race ./...               # once you write the concurrency tests
 go run .                          # serves on :8080
 ```
 
@@ -34,9 +38,10 @@ Fly can issue the certificate. After that, pushes to `main` that touch `lab/retr
 
 Set a spending alert in the Fly dashboard. Machines stop when idle, so a quiet month should cost little or nothing.
 
-## Ideas for the interview walkthrough
+## Questions worth being able to answer
 
 - Why is a lost reply worse than a lost request?
 - What if two retries with the same key arrive at the same moment?
 - Where should the key come from, and how long should the server remember it?
 - What changes if the store is Postgres instead of memory, or there are two machines?
+- What does a rate limiter in memory stop doing properly once there are two machines?

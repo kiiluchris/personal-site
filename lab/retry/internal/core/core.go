@@ -1,12 +1,8 @@
 // Package core is the heart of the retry playground: sessions, idempotency and chaos.
 //
-// ┌──────────────────────────────────────────────────────────────────────┐
-// │ YOUR CODE. This is the part you'll explain in interviews, so you     │
-// │ write it. The types and signatures below are the contract the HTTP   │
-// │ layer and the tests rely on; the bodies are yours to fill in.        │
-// │ Run `go test ./...` and make the tests in core_test.go pass, then    │
-// │ add your own (the concurrency one is the fun one).                   │
-// └──────────────────────────────────────────────────────────────────────┘
+// YOUR CODE. The types and signatures below are the contract the HTTP layer and the tests
+// rely on; the bodies are yours. core_test.go is the spec. Make it pass, then add your own
+// tests (the concurrency one is the fun one).
 package core
 
 import (
@@ -96,10 +92,8 @@ type Service struct {
 	cfg   Config
 	dice  Dice
 	clock Clock
-	// TODO(chris): your state goes here. Think about:
-	//   - where sessions live, and what each one holds
-	//   - how a key maps to the first result
-	//   - what lock protects it, and how fine-grained it should be
+	// TODO(chris): your state goes here. What does a session need to remember, and what
+	// happens when two requests touch it at once?
 }
 
 // NewService builds a Service. Keep the signature: tests and main.go use it.
@@ -115,17 +109,16 @@ func (s *Service) NewSession(ctx context.Context) (string, error) {
 	return "", errors.New("not implemented")
 }
 
-// Pay handles one attempt. The order of events matters, and is the whole lesson:
+// Pay handles one attempt. What must be true, whatever order you do things in:
 //
-//  1. validate input (ErrBadRequest) and find the session (ErrNoSession)
-//  2. roll for a lost request: if lost, return RequestLost with no side effects
-//  3. if a key was sent and seen before in this session, the result is Replayed
-//     (with the original ChargeID); otherwise charge and remember the result under the key
-//  4. roll for a lost reply: if lost, return ReplyLost (the charge above still happened!)
-//  5. otherwise return Charged or Replayed
+//   - bad input is ErrBadRequest; an unknown or expired session is ErrNoSession
+//   - RequestLost leaves no charge behind and remembers no key
+//   - ReplyLost means the work was done, even though the client never hears about it
+//   - a key already used in this session never charges again, and returns the first ChargeID
+//   - two attempts with the same key at the same moment still charge once
+//   - every valid attempt counts towards Summary.Attempts, lost or not
 //
-// Every attempt that reaches step 1 with a valid session counts towards Summary.Attempts.
-// Two concurrent attempts with the same key must never both charge.
+// Working out the order that makes all of these hold is the lesson.
 func (s *Service) Pay(ctx context.Context, req PayRequest) (PayResult, error) {
 	// TODO(chris)
 	return PayResult{}, errors.New("not implemented")
