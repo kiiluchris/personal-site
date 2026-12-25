@@ -39,7 +39,7 @@
     payments === 0
       ? 'Try it with the key off first. Then on.'
       : extra > 0
-        ? `The customer was overcharged ${extra} ${extra === 1 ? 'time' : 'times'}. Turn the key on and try again.`
+        ? `The customer was overcharged ${extra} ${extra === 1 ? 'time' : 'times'}${useKey ? ' before the key went on. Start over for a clean run.' : '. Turn the key on and try again.'}`
         : charges < payments
           ? `${payments - charges} ${payments - charges === 1 ? 'payment' : 'payments'} never reached the server. Retries help, up to a point.`
           : 'Every payment charged exactly once. Lovely.'
