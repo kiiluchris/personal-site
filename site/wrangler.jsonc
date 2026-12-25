@@ -10,6 +10,6 @@
   // A public test address on workers.dev, and one per pull request.
   "workers_dev": true,
   "preview_urls": true,
-  "previews": {}
-  // kiilu.dev gets added here as a custom domain once the site is ready to go live.
+  "previews": {},
+  "routes": [{ "pattern": "kiilu.dev", "custom_domain": true }]
 }
