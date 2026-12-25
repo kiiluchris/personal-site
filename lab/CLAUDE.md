@@ -9,6 +9,11 @@ failure handling, data models, and client logic such as retries and backoff.
 
 If it's unclear which side something is on, it's Chris's. Ask before writing it.
 
+## Choosing a lab
+
+- One at a time. A new lab starts when the current one is live or Chris has decided to drop it.
+- Each lab answers one question a visitor can play with, such as "what happens when the reply gets lost?"
+
 ## Starting a lab
 
 1. Agree the list of what Chris writes before generating any code.
@@ -22,3 +27,9 @@ If it's unclear which side something is on, it's Chris's. Ask before writing it.
   unless he asks for it outright.
 - Don't let a browser simulation or example quietly contain the answer. If one has to, say so.
 - When a part is done, review it, then run a mock walkthrough on it.
+
+## Finishing
+
+- Break it before polishing it: get it working, make it fail on purpose, then tidy up.
+- Done means the tests pass with `-race`, it's deployed, and Chris can explain it without looking at the code.
+- Every lab ends with a post of about 200 words on what surprised him, in his words.
