@@ -71,17 +71,19 @@ const now = await getEntry('pages', 'now');
   </section>
 
   <section class="section" id="about" aria-labelledby="ab-h">
-    <h2 id="ab-h">About me</h2>
+    <div class="section__head">
+      <h2 id="ab-h">About me</h2>
+      <a href="/me/">the longer version →</a>
+    </div>
     <p class="max">
-      Nearly five years at Pesapal, building fiscal middleware for petrol stations, hotels and restaurants, a C++
-      gateway for payment terminals, and identity verification. I like problems where failure is normal and
-      correctness isn't optional. Off the clock: racket sports, racing, video games, and sci-fi thrillers I pretend not
-      to guess the ending of.
+      I like problems where failure is normal and correctness isn't optional. By day that means tax systems and payment
+      terminals at Pesapal. Off the clock: racket sports, racing, video games, and sci-fi thrillers I pretend not to
+      guess the ending of.
     </p>
     <div class="links">
-      <a class="pill pill--solid lift" href={SITE.cv}>Download CV</a>
+      <a class="pill pill--solid lift" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a class="pill lift" href={SITE.github}>GitHub</a>
       <a class="pill lift" href={SITE.linkedin}>LinkedIn</a>
-      <a class="pill lift" href={`mailto:${SITE.email}`}>{SITE.email}</a>
     </div>
     <MarginNote>The sci-fi bit is relevant: debugging is mostly reading a plot someone else wrote.</MarginNote>
   </section>

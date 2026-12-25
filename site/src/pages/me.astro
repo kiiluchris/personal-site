@@ -1,0 +1,33 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import MarginNote from '../components/MarginNote.astro';
+import { SITE } from '../lib/site';
+
+const me = await getEntry('pages', 'me');
+if (!me) throw new Error('Missing src/content/pages/me.mdx');
+const { Content } = await render(me);
+---
+
+<Base title={me.data.title} description="What Chris Ndeti likes working on, and why." narrow>
+  <PageIntro title={me.data.title} lede={me.data.lede} />
+  <div class="prose me">
+    <Content components={{ MarginNote }} />
+  </div>
+  <div class="links">
+    <a class="pill pill--solid lift" href={`mailto:${SITE.email}`}>Say hi</a>
+    <a class="pill lift" href={SITE.github}>GitHub</a>
+    <a class="pill lift" href={SITE.linkedin}>LinkedIn</a>
+  </div>
+</Base>
+
+<style>
+  .me { position: relative; }
+  .me :global(h2) { margin: 3rem 0 1rem; padding-top: 2.5rem; border-top: 1.5px solid var(--ink); font-size: 1.625rem; }
+  .me :global(h2:first-child) { margin-top: 0; }
+  .me :global(h3) { margin: 2.25rem 0 0.6rem; font-size: 1.3rem; }
+  .me :global(p) { margin: 0 0 1.1rem; }
+  .me :global(ul) { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.6rem; padding-block: 2rem 3.5rem; }
+</style>

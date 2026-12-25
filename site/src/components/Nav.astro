@@ -3,7 +3,7 @@ import { NAV } from '../lib/site';
 import ThemeToggle from './ThemeToggle.astro';
 
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => href !== '/#about' && path.startsWith(href);
+const isCurrent = (href: string) => path.startsWith(href);
 ---
 
 <nav aria-label="Main" class="nav">

@@ -44,6 +44,8 @@ A playable one also sets `playground:` to a Svelte component registered in
 
 **/now:** edit `site/src/content/pages/now.md` and bump `updated`.
 
+**/me:** edit `site/src/content/pages/me.mdx`. Use `<MarginNote top="auto">` just before the paragraph each aside should sit beside.
+
 **Jokes:** the rotating role lines, footer truths and tennis-ball replies live in `site/src/data/fun.json`.
 
 ## Deploy
