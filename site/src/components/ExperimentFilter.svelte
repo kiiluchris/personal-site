@@ -1,6 +1,6 @@
 <script lang="ts">
   // Server-rendered list that becomes filterable once the island loads.
-  type Item = { href: string; title: string; status: string; stack: string; blurb: string };
+  type Item = { href: string; title: string; status: string; stack: string; blurb: string; series?: string };
   let { items }: { items: Item[] } = $props();
 
   const FILTERS = [
@@ -32,6 +32,7 @@
       <a class="card lift" href={it.href}>
         <span class="card__meta"><span class="status status--{it.status}">{it.status.replaceAll('-', ' ')}</span><span class="muted">{it.stack}</span></span>
         <span class="card__title">{it.title}</span>
+        {#if it.series}<span class="card__series">{it.series}</span>{/if}
         <span class="muted card__blurb">{it.blurb}</span>
         <span class="card__cta">{CTA[it.status]} →</span>
       </a>
@@ -70,6 +71,7 @@
   .status--playable { color: var(--green); }
   .status--half-built { color: var(--amber); }
   .card__title { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-weight: 700; font-size: 1.25rem; }
+  .card__series { font-size: 0.875rem; font-weight: 500; }
   .card__blurb { font-size: 0.95rem; flex-grow: 1; }
   .card__cta { color: var(--link); font-weight: 500; font-size: 0.95rem; }
 </style>

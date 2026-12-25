@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import MarginNote from '../../components/MarginNote.astro';
 import ExperimentFilter from '../../components/ExperimentFilter.svelte';
-import { sortedExperiments } from '../../lib/content';
+import { seriesLabel, sortedExperiments } from '../../lib/content';
 
 const items = (await sortedExperiments()).map((e) => ({
   href: `/experiments/${e.id}/`,
@@ -11,6 +11,7 @@ const items = (await sortedExperiments()).map((e) => ({
   status: e.data.status,
   stack: e.data.stack,
   blurb: e.data.blurb,
+  series: seriesLabel(e.data.series),
 }));
 ---
 

@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import MarginNote from '../../components/MarginNote.astro';
 import RetryPlayground from '../../components/RetryPlayground.svelte';
-import { sortedExperiments } from '../../lib/content';
+import { seriesLabel, seriesParts, sortedExperiments } from '../../lib/content';
 import { LAB_URL } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -15,6 +15,8 @@ export async function getStaticPaths() {
 const { exp } = Astro.props;
 const { Content } = await render(exp);
 const status = exp.data.status.replaceAll('-', ' ');
+const series = exp.data.series;
+const parts = await seriesParts(series);
 ---
 
 <Base title={exp.data.title} description={exp.data.blurb}>
@@ -22,7 +24,9 @@ const status = exp.data.status.replaceAll('-', ' ');
     eyebrow={`<a href="/experiments/">← the messy drawer</a> · ${status} · ${exp.data.stack}`}
     title={exp.data.title}
     lede={exp.data.blurb}
-  />
+  >
+    {series && <p class="series">{seriesLabel(series)}</p>}
+  </PageIntro>
 
   {exp.data.playground === 'retry' && (
     <div class="playground">
@@ -36,9 +40,27 @@ const status = exp.data.status.replaceAll('-', ' ');
     </div>
     {exp.data.repo && <p><a href={exp.data.repo}>Read the code →</a></p>}
   </section>
+
+  {series && parts.length > 1 && (
+    <nav class="section parts" aria-labelledby="parts-h">
+      <h2 id="parts-h">{series.name}</h2>
+      <ol>
+        {parts.map((p) => (
+          <li value={p.data.series!.part}>
+            <a href={`/experiments/${p.id}/`} aria-current={p.id === exp.id ? 'page' : undefined}>{p.data.title}</a>
+            {p.data.series!.finale && <span class="muted"> (the finale)</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )}
 </Base>
 
 <style>
+  .series { margin: 0; font-weight: 500; }
+  .parts h2 { font-size: 1.625rem; }
+  .parts ol { margin: 0; padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .parts [aria-current] { color: var(--ink); font-weight: 600; text-decoration: none; }
   .playground { padding-bottom: 3rem; }
   .writeup .prose { position: relative; max-width: 45rem; }
   .writeup .prose :global(h2) { font-size: 1.625rem; margin: 1.5rem 0 0.5rem; }
