@@ -7,7 +7,7 @@ lede: Senior Software Developer at Pesapal, building this site on the side, and 
 ## Work
 
 - Senior Software Developer at Pesapal in Nairobi.
-- Keeping fiscal systems for six tax authorities and a payment-terminal gateway out of the news.
+- Looking after fiscal systems for six tax authorities, and a payment-terminal gateway.
 
 ## Building
 
