@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  // Static site only: no Worker code, just the files Astro builds into dist/.
+  "name": "personal-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // A public test address on workers.dev, and one per pull request.
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {}
+  // kiilu.dev gets added here as a custom domain once the site is ready to go live.
+}
