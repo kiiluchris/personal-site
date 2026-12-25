@@ -15,6 +15,7 @@
   const shown = $derived(items.filter((x) => filter === 'all' || x.status === filter));
 </script>
 
+{#if items.length > 1}
 <div role="group" aria-label="Filter experiments" class="filters">
   {#each FILTERS as f (f.id)}
     <button type="button" class="pill" class:on={filter === f.id} aria-pressed={filter === f.id} onclick={() => (filter = f.id)}>
@@ -23,6 +24,7 @@
   {/each}
 </div>
 <p class="count muted" aria-live="polite">Showing {shown.length} {shown.length === 1 ? 'experiment' : 'experiments'}.</p>
+{/if}
 
 <ul class="grid">
   {#each shown as it (it.href)}

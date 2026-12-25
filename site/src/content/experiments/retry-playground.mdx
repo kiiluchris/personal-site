@@ -1,7 +1,7 @@
 ---
 title: Retry playground
 status: playable
-stack: svelte · go on fly.io
+stack: svelte · go server on the way
 blurb: Charge a customer twice, feel bad, then fix it with one header.
 order: 1
 playground: retry
@@ -9,10 +9,10 @@ playground: retry
 
 ## Why this exists
 
-At work I report sales to tax authorities whose systems time out more than anyone would like. A timeout tells you nothing about whether the invoice landed, so every submission carries a key that can be safely retried. This is the smallest honest version of that idea.
+At work I report sales to tax authorities over networks that sometimes time out. A timeout tells you nothing about whether the invoice landed, so every submission carries a key that can be safely retried. This is the smallest honest version of that idea.
 
 ## What's actually happening
 
-[DRAFT: your words] When the lab is awake, every press of **Pay** goes to a small Go service. It flips a weighted coin twice: once to "lose" your request before doing anything, and once to "lose" the reply after the charge went through. With a key, the server remembers what it did and replays it. Without one, it has no way to tell a retry from a brand-new payment.
+When the lab is awake, every press of **Pay** goes to a small Go service. It flips a weighted coin twice: once to "lose" your request before doing anything, and once to "lose" the reply after the charge went through. With a key, the server remembers what it did and replays it. Without one, it has no way to tell a retry from a brand-new payment.
 
 <MarginNote top="0">If you got a perfect score with the key off, the network was just being nice to you. It won't always be.</MarginNote>
