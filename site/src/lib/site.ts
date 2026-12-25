@@ -6,14 +6,13 @@ export const SITE = {
   email: 'chris@kiilu.dev',
   linkedin: 'https://linkedin.com/in/kiilundeti',
   github: 'https://github.com/kiiluchris',
-  cv: '/cv.pdf',
 };
 
 export const NAV = [
   { label: 'experiments', href: '/experiments/' },
   { label: 'thoughts', href: '/thoughts/' },
   { label: 'now', href: '/now/' },
-  { label: 'me', href: '/#about' },
+  { label: 'me', href: '/me/' },
 ];
 
 // Where experiment backends live. Empty means "simulate in the browser".

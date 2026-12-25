@@ -1,0 +1,48 @@
+---
+title: About me
+updated: 2026-12-25
+lede: I like problems where failure is normal and correctness isn't optional. This page is the why. The experiments are the proof.
+---
+
+## What I'm drawn to
+
+The best feeling I know in this work is turning something flaky into something people can depend on. Dependable systems get to grow, and that reach is what I'm really after: lots of people using a thing without having to think about it.
+
+Performance is how you get there, not the point of the trip. Features matter too, but pile on enough of them and you get a slow system, which is its own complaint and, on a bad day, its own incident.
+
+## Problems I've enjoyed
+
+### Telling a tax authority something exactly once
+
+A shop makes a sale, and the tax authority needs to hear about it. Once. Not zero times, which is trouble, and not twice, which is a different kind of trouble. In between sits a network that sometimes says nothing at all.
+
+<MarginNote top="auto">Most of my career is a very careful way of saying "did you get my message?"</MarginNote>
+
+I build services that do the telling, in several countries. You can't stop a network from going quiet, but you can make asking again harmless. The [retry playground](/experiments/retry-playground/) is that idea with buttons.
+
+### Where did all the sockets go?
+
+I once chased a server that slowly ran out of sockets. Nothing looked broken. It just got a little worse until it was restarted, and then it began again.
+
+<MarginNote top="auto">A restart is a fine painkiller and a terrible diagnosis.</MarginNote>
+
+The cause was three small things holding hands: connections that weren't closed at the right time, replies that were only half read, and the same hostname looked up over and over. None of them was dramatic. Together they were very patient.
+
+### Making a busy database bored
+
+A database was working far too hard at taking in invoices. The fix wasn't a bigger machine. It was reading the execution plans, rewriting some queries and adding the right indexes, and the load fell to a fraction of what it had been.
+
+A database will tell you exactly what it's struggling with. You just have to ask, then read the whole answer.
+
+## The short timeline
+
+- **2026 to now:** Senior Software Developer, Pesapal
+- **2022 to 2026:** Software Developer, Pesapal (the first few months as a junior)
+- **2021:** BSc Computer Science, University of Nairobi
+- **2019:** Freelance research assistant, measuring how files travel between machines
+
+## Off the clock
+
+<MarginNote top="auto">Racing is just latency work with better hats.</MarginNote>
+
+Racket sports, racing, video games, and sci-fi thrillers I pretend not to guess the ending of.
