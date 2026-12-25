@@ -8,7 +8,7 @@ Before touching anything under `lab/`, read `lab/CLAUDE.md`. For setup and deplo
 - Every change is a pull request, however small. Chris reviews and merges.
 - Keep commits small. This repo is public, and so are its branches: ask before committing anything unfinished
   that he might not want seen.
-- Nothing marked `[DRAFT]` gets merged to `main`.
+- Nothing marked `[DRAFT]` gets merged to `main`. The build fails if any would reach the live site.
 
 ## Writing
 
