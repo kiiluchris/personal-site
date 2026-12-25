@@ -11,5 +11,8 @@
   "workers_dev": true,
   "preview_urls": true,
   "previews": {},
-  "routes": [{ "pattern": "kiilu.dev", "custom_domain": true }]
+  "routes": [
+    { "pattern": "kiilu.dev", "custom_domain": true },
+    { "pattern": "www.kiilu.dev", "custom_domain": true }
+  ]
 }
