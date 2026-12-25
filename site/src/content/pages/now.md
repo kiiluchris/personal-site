@@ -1,7 +1,7 @@
 ---
 title: Now
-updated: 2026-12-24
-lede: Senior Software Developer at Pesapal, building a FastAPI ledger on the side, and learning control planes.
+updated: 2026-12-25
+lede: Senior Software Developer at Pesapal, building this site on the side, and learning control planes.
 ---
 
 ## Work
@@ -11,12 +11,11 @@ lede: Senior Software Developer at Pesapal, building a FastAPI ledger on the sid
 
 ## Building
 
-- A double-entry ledger in FastAPI, because my Python deserved a comeback tour.
 - This site. You are standing in it.
 
 ## Learning
 
-- Control planes: one tiny Kubernetes controller a week.
+- Control planes: how big systems keep track of what they're supposed to be doing.
 - Lower-level systems work in C++ and Rust.
 
 ## Say hi
