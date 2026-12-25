@@ -11,8 +11,12 @@ If it's unclear which side something is on, it's Chris's. Ask before writing it.
 
 ## Choosing a lab
 
-- One at a time. A new lab starts when the current one is live or Chris has decided to drop it.
-- Each lab answers one question a visitor can play with, such as "what happens when the reply gets lost?"
+- Go by default.
+- Every lab has something a visitor can press, break or change, and answers one question, such as "what happens
+  when the reply gets lost?" If there's nothing to touch, it's a post, not a lab.
+- Big labs are a series: a few parts that each stand alone, building up to a finale.
+- One part at a time. The next starts when the current one is live or Chris has decided to drop it.
+- Reuse earlier parts where they really fit. Don't bundle small labs together just to fill out a big one.
 
 ## Starting a lab
 
@@ -32,4 +36,4 @@ If it's unclear which side something is on, it's Chris's. Ask before writing it.
 
 - Break it before polishing it: get it working, make it fail on purpose, then tidy up.
 - Done means the tests pass with `-race`, it's deployed, and Chris can explain it without looking at the code.
-- Every lab ends with a post of about 200 words on what surprised him, in his words.
+- Every part ends with a post of about 200 words on what surprised him, in his words, linking back to the lab.
