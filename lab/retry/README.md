@@ -2,16 +2,14 @@
 
 The Go service behind the [retry playground](https://kiilu.dev/experiments/retry-playground/).
 
-## Who writes what
+## What's inside
 
-Follows the [lab rule](../CLAUDE.md): Chris writes anything with a decision in it, the agent writes the plumbing.
+- **`internal/core`**: sessions, idempotency keys, chaos, expiry.
+- **`internal/ratelimit`**: how many requests each visitor gets.
+- **`internal/api`**, **`internal/platform`**: HTTP handlers, CORS, body limits and logging.
 
-- **`internal/core`** (Chris): sessions, idempotency keys, chaos, expiry.
-- **`internal/ratelimit`** (Chris): how many requests each visitor gets.
-- **Everything else** (agent): HTTP handlers (`internal/api`), CORS, body limits and logging
-  (`internal/platform`), `main.go`, Docker, Fly and CI. Standard library only, no dependencies.
-
-The `_test.go` files are the spec. They fail until the code is written.
+Standard library only, no dependencies. I'm writing `core` and `ratelimit` myself; the plumbing around them was
+built with an AI agent. The `_test.go` files are the spec, and fail until the code behind them is written.
 
 ## Run it
 

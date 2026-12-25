@@ -46,12 +46,6 @@ A playable one also sets `playground:` to a Svelte component registered in
 
 **Jokes:** the rotating role lines, footer truths and tennis-ball replies live in `site/src/data/fun.json`.
 
-## Before going live
-
-- [ ] Add your CV as `site/public/cv.pdf`
-- [ ] Rewrite the `[DRAFT]` copy, and any joke that doesn't sound like you
-- [ ] Write `lab/retry/internal/core` and `lab/retry/internal/ratelimit` (see `lab/retry/README.md`)
-
 ## Deploy
 
 **Site, on Cloudflare Pages** (the domain is already on Cloudflare):
@@ -72,4 +66,3 @@ Every push to `main` then rebuilds the site, and every pull request gets a previ
   themes, asides announced as asides, nothing that only works on hover, and motion off for anyone who asks.
 - Light and dark mode: follows the system, with a "lights off" switch that's remembered.
 - No cookies or trackers. Fonts are self-hosted.
-- The jokes never cost clarity: a recruiter skimming for ten seconds still gets the facts.
