@@ -26,6 +26,8 @@ const experiments = defineCollection({
     order: z.number().default(100),
     playground: z.enum(['retry']).optional(),
     repo: z.url().optional(),
+    // Parts of the same series share a name. The last one is the finale.
+    series: z.object({ name: z.string(), part: z.number().int().positive(), finale: z.boolean().default(false) }).optional(),
   }),
 });
 

@@ -40,7 +40,8 @@ Use `.md` if a post has no margin notes; `.mdx` lets you use `<MarginNote>`.
 **An experiment:** add `site/src/content/experiments/name.md` with `title`, `status`
 (`playable` | `half-built` | `learning-out-loud`), `stack`, `blurb`, `order`, and optionally `repo`.
 A playable one also sets `playground:` to a Svelte component registered in
-`site/src/pages/experiments/[...slug].astro`.
+`site/src/pages/experiments/[...slug].astro`. For a series, add
+`series: { name: Moving money, part: 1 }` to each part, and `finale: true` to the last.
 
 **/now:** edit `site/src/content/pages/now.md` and bump `updated`.
 
