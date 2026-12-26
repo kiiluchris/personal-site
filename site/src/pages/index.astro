@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import MarginNote from '../components/MarginNote.astro';
+import Footer from '../components/Footer.astro';
 import PostList from '../components/PostList.astro';
 import RoleSwap from '../components/RoleSwap.svelte';
 import TennisBall from '../components/TennisBall.svelte';
@@ -27,7 +28,7 @@ const now = await getEntry('pages', 'now');
       I take the systems seriously and myself much less so. This site is where I tinker, write things down, and
       occasionally break something on purpose.
     </p>
-    <MarginNote top="15rem">Translation: when it breaks at 2am, I get the call. It rarely breaks at 2am. Usually it's 2:15.</MarginNote>
+    <MarginNote top="15rem">Translation: when it breaks at 2am, I'm the one who wants to know why.</MarginNote>
   </header>
 
   <section class="section" aria-labelledby="now-h">
@@ -39,7 +40,6 @@ const now = await getEntry('pages', 'now');
       {now?.data.lede}
       {now && <span class="muted"> Updated {formatMonth(now.data.updated)}.</span>}
     </p>
-    <MarginNote>Updated monthly. In theory. Like all documentation.</MarginNote>
   </section>
 
   <section class="section" aria-labelledby="exp-h">
@@ -58,7 +58,7 @@ const now = await getEntry('pages', 'now');
         </li>
       ))}
     </ul>
-    <MarginNote>Yes, this lets you overcharge a pretend customer. Better here than in prod.</MarginNote>
+    <MarginNote>Yes, this lets you overcharge a pretend customer. They're very understanding.</MarginNote>
   </section>
 
   <section class="section" aria-labelledby="th-h">
@@ -67,7 +67,6 @@ const now = await getEntry('pages', 'now');
       <a href="/thoughts/">all posts →</a>
     </div>
     <PostList posts={posts} compact />
-    <MarginNote>Reading times measured on a Nairobi weekday. Traffic not included.</MarginNote>
   </section>
 
   <section class="section" id="about" aria-labelledby="ab-h">
@@ -88,9 +87,12 @@ const now = await getEntry('pages', 'now');
     <MarginNote>The sci-fi bit is relevant: debugging is mostly reading a plot someone else wrote.</MarginNote>
   </section>
 
-  <footer slot="footer" class="home-footer">
-    <Truths client:visible truths={fun.truths} />
-  </footer>
+  <Fragment slot="footer">
+    <div class="home-truths">
+      <Truths client:visible truths={fun.truths} />
+    </div>
+    <Footer />
+  </Fragment>
 </Base>
 
 <style>
@@ -141,5 +143,5 @@ const now = await getEntry('pages', 'now');
   .card__title { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-weight: 700; font-size: 1.25rem; }
   .card__blurb { font-size: 0.95rem; }
   .links { display: flex; flex-wrap: wrap; gap: 0.6rem; padding-top: 0.4rem; }
-  .home-footer { padding-block: 2.5rem 3.5rem; border-top: 1.5px solid var(--ink); font-size: 0.95rem; }
+  .home-truths { padding-block: 2.5rem; border-top: 1.5px solid var(--ink); font-size: 0.95rem; }
 </style>

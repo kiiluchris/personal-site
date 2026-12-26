@@ -11,7 +11,8 @@
     "Retries are optimism with a backoff.",
     "A timeout is a thriller with the last page torn out.",
     "Exactly-once delivery is a promise. Idempotency is how you keep it.",
-    "There are two hard problems in distributed systems: 2. exactly-once delivery, 1. guaranteed order, 2. exactly-once delivery."
+    "Everyone has their own copy of the truth, and everyone is catching up.",
+    "Keep your local state to yourself, and nobody gets the full picture."
   ],
   "ballNotes": [
     "Nice shot.",

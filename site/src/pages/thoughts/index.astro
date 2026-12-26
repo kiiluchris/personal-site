@@ -15,7 +15,7 @@ const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))];
     title="Thoughts"
     lede="Long-form notes about systems that fail politely, and the occasional one that doesn't. Written slowly, published occasionally."
   >
-    <MarginNote top="4.5rem">Publishing schedule: when the post is done. Not a minute sooner.</MarginNote>
+    <MarginNote top="4.5rem">Publishing schedule: the kettle decides.</MarginNote>
   </PageIntro>
 
   {posts.length === 0 && <PostList posts={[]} />}
