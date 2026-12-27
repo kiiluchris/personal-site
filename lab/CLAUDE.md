@@ -64,5 +64,6 @@ Chris writes the simulator and the checks: they're full of decisions.
 ## Finishing
 
 - Break it before polishing it: get it working, make it fail on purpose, then tidy up.
-- Done means the tests pass (with `-race` in Go), the simulation survives many seeds, it's deployed, and Chris can explain it without looking at the code.
+- Done means the tests pass (with `-race` in Go), the simulation survives many seeds, it's deployed, and Chris
+  can explain it without looking at the code.
 - Every part ends with a post of about 200 words on what surprised him, in his words, linking back to the lab.
