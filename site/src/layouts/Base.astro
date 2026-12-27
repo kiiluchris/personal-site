@@ -12,11 +12,16 @@ interface Props {
   title?: string;
   description?: string;
   narrow?: boolean;
+  /** Set on posts, so previews and search engines know it's an article. */
+  published?: Date;
+  /** Keep the page out of search results. */
+  noindex?: boolean;
 }
 
-const { title, description = SITE.description, narrow = false } = Astro.props;
+const { title, description = SITE.description, narrow = false, published, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const preview = new URL(SITE.preview, Astro.site);
 ---
 
 <!doctype html>
@@ -26,13 +31,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: thoughts`} href="/rss.xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE.previewAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
     <meta name="color-scheme" content="light dark" />
     <!-- Apply a saved theme before first paint, so dark-mode visitors never get a white flash. -->
     <script is:inline>

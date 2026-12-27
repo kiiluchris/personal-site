@@ -15,9 +15,21 @@ import { formatMonth } from '../lib/reading';
 const posts = (await publishedPosts()).slice(0, 3);
 const experiments = (await sortedExperiments()).slice(0, 3);
 const now = await getEntry('pages', 'now');
+
+// Tells search engines that this site, GitHub and LinkedIn are the same person.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  url: new URL('/', Astro.site).href,
+  jobTitle: 'Senior Software Developer',
+  worksFor: { '@type': 'Organization', name: 'Pesapal' },
+  sameAs: [SITE.github, SITE.linkedin],
+};
 ---
 
 <Base>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   <header class="hero">
     <h1 class="hero__h1">Hi, I'm Chris. <TennisBall client:visible notes={fun.ballNotes} /></h1>
     <p class="hero__line">
