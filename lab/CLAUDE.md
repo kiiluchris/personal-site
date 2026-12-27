@@ -11,7 +11,7 @@ If it's unclear which side something is on, it's Chris's. Ask before writing it.
 
 ## Choosing a lab
 
-- Go by default. Rust when working close to the bytes is the point of the lab, not just for the sake of it.
+- Go by default. Rust when the point is working close to the bytes, or when the lab runs in the visitor's browser.
 - Every lab has something a visitor can press, break or change, and answers one question, such as "what happens
   when the reply gets lost?" If there's nothing to touch, it's a post, not a lab.
 - Big labs are a series: a few parts that each stand alone, building up to a finale.
@@ -30,6 +30,15 @@ lab/<name>/
   <component>/   one language each
   contract/      the format and its examples
 ```
+
+## Labs that run in the browser
+
+- Compile the core to WebAssembly. The page around it stays ordinary HTML and Svelte: real buttons, and results as
+  text as well as pictures.
+- Load it only when the visitor presses start. Keep it small, and show that it's loading.
+- Run long work in a Web Worker so the page stays usable.
+- If it can't load, say so and show a recorded run, so the page still makes its point.
+- Try it on a cheap phone and a slow connection before calling it done.
 
 ## Simulation testing
 
