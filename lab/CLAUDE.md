@@ -33,11 +33,13 @@ lab/<name>/
 
 ## Labs that run in the browser
 
+- Build it as an independent app first, with its tests passing. The browser version comes last and uses the same core.
 - Compile the core to WebAssembly. The page around it stays ordinary HTML and Svelte: real buttons, and results as
   text as well as pictures.
 - Load it only when the visitor presses start. Keep it small, and show that it's loading.
 - Run long work in a Web Worker so the page stays usable.
 - If it can't load, say so and show a recorded run, so the page still makes its point.
+- Open with something to do. Explain the idea afterwards.
 - Try it on a cheap phone and a slow connection before calling it done.
 
 ## Simulation testing
