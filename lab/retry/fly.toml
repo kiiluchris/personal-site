@@ -1,4 +1,5 @@
-# Fly.io config for the retry lab. Deploy from this folder: `fly deploy`.
+# Fly.io config for the retry lab. Deploy from this folder: `fly deploy --ha=false`.
+# Keep it to one machine: sessions live in memory, so a second one wouldn't know about them.
 app = "kiilu-lab-retry"        # must be unique on Fly; change it if taken
 primary_region = "jnb"         # Johannesburg, nearest to Nairobi. Check `fly platform regions`.
 

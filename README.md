@@ -56,7 +56,7 @@ A playable one also sets `playground:` to a Svelte component registered in
 1. Cloudflare dashboard → Workers & Pages → Create → import this GitHub repo. Name the Worker `personal-site`.
 2. Root directory `site`, build command `npm run build`, deploy command `npx wrangler deploy`,
    preview command `npx wrangler preview`.
-3. Build variable `PUBLIC_LAB_URL` = `https://lab.kiilu.dev` (leave it out until the lab is deployed; the
+3. Build variable `PUBLIC_LAB_URL` = `https://retry-lab.kiilu.dev` (leave it out until the lab is deployed; the
    playground runs in the browser meanwhile). `SITE_URL` changes the domain, and defaults to `https://kiilu.dev`.
 
 Every push to `main` then deploys the site, and every pull request gets a preview URL.

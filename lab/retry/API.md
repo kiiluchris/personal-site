@@ -1,6 +1,6 @@
 # Retry lab API
 
-Base URL: `https://lab.kiilu.dev/retry/v1`. All bodies are JSON. Sessions expire after an hour of inactivity.
+Base URL: `https://retry-lab.kiilu.dev/retry/v1`. All bodies are JSON. Sessions expire after an hour of inactivity.
 
 | Method & path | Body / headers | Responses |
 | --- | --- | --- |
