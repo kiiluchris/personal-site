@@ -6,6 +6,7 @@ package core
 import (
 	"context"
 	"errors"
+	"fmt"
 	"testing"
 	"time"
 )
@@ -30,9 +31,17 @@ type fakeClock struct{ t time.Time }
 func (c *fakeClock) Now() time.Time          { return c.t }
 func (c *fakeClock) Advance(d time.Duration) { c.t = c.t.Add(d) }
 
+// seqIDs returns id-1, id-2 and so on.
+type seqIDs struct{ n int }
+
+func (s *seqIDs) NewID() string {
+	s.n++
+	return fmt.Sprintf("id-%d", s.n)
+}
+
 func newTestService(dice Dice) (*Service, *fakeClock) {
 	clock := &fakeClock{t: time.Date(2027, 1, 1, 9, 0, 0, 0, time.UTC)}
-	return NewService(Config{SessionTTL: time.Hour, MaxSessions: 100}, dice, clock), clock
+	return NewService(Config{SessionTTL: time.Hour, MaxSessions: 100}, dice, clock, &seqIDs{}), clock
 }
 
 func mustSession(t *testing.T, s *Service) string {
@@ -41,8 +50,8 @@ func mustSession(t *testing.T, s *Service) string {
 	if err != nil {
 		t.Fatalf("NewSession: %v", err)
 	}
-	if len(id) < 16 {
-		t.Fatalf("session id %q looks guessable; use crypto/rand", id)
+	if id == "" {
+		t.Fatal("NewSession returned an empty id")
 	}
 	return id
 }

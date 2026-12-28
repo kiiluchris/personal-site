@@ -71,6 +71,10 @@ type Summary struct {
 }
 
 // Dice decides chaos. Tests pass a fixed sequence; production uses math/rand.
+//
+// TODO(chris): may two goroutines roll at the same time? Decide who guarantees that, the Dice or
+// the Service, and write it here. IDs raises the same question. The test fakes have to keep
+// whatever you promise.
 type Dice interface {
 	// Float64 returns a number in [0, 1).
 	Float64() float64
@@ -79,6 +83,13 @@ type Dice interface {
 // Clock lets tests control time for session expiry.
 type Clock interface {
 	Now() time.Time
+}
+
+// IDs supplies session and charge IDs. Production's are unguessable; a simulation's come from
+// its seed, so the same seed gives the same trace.
+type IDs interface {
+	// NewID returns an ID it has never returned before.
+	NewID() string
 }
 
 // Config tunes the service.
@@ -92,18 +103,19 @@ type Service struct {
 	cfg   Config
 	dice  Dice
 	clock Clock
+	ids   IDs
 	// TODO(chris): your state goes here. What does a session need to remember, and what
 	// happens when two requests touch it at once?
 }
 
 // NewService builds a Service. Keep the signature: tests and main.go use it.
-func NewService(cfg Config, dice Dice, clock Clock) *Service {
+func NewService(cfg Config, dice Dice, clock Clock, ids IDs) *Service {
 	// TODO(chris): initialise your state.
-	return &Service{cfg: cfg, dice: dice, clock: clock}
+	return &Service{cfg: cfg, dice: dice, clock: clock, ids: ids}
 }
 
 // NewSession creates an empty sandbox for one visitor and returns its ID.
-// Hints: the ID must be unguessable (crypto/rand). Respect MaxSessions.
+// The ID comes from IDs, never from crypto/rand directly. Respect MaxSessions.
 func (s *Service) NewSession(ctx context.Context) (string, error) {
 	// TODO(chris)
 	return "", errors.New("not implemented")

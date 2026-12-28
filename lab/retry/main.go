@@ -3,6 +3,7 @@ package main
 
 import (
 	"context"
+	crand "crypto/rand"
 	"errors"
 	"log/slog"
 	"math/rand/v2"
@@ -27,13 +28,18 @@ type realClock struct{}
 
 func (realClock) Now() time.Time { return time.Now() }
 
+// realIDs are unguessable: a session's ID is all a visitor needs to use it.
+type realIDs struct{}
+
+func (realIDs) NewID() string { return crand.Text() }
+
 func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
 
 	port := env("PORT", "8080")
 	origins := strings.Split(env("ALLOWED_ORIGINS", "https://kiilu.dev,http://localhost:4321"), ",")
 
-	svc := core.NewService(core.Config{SessionTTL: time.Hour, MaxSessions: 10_000}, realDice{}, realClock{})
+	svc := core.NewService(core.Config{SessionTTL: time.Hour, MaxSessions: 10_000}, realDice{}, realClock{}, realIDs{})
 
 	mux := http.NewServeMux()
 	api.New(svc, logger).Routes(mux)
