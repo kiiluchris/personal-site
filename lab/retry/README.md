@@ -16,6 +16,7 @@ built with an AI agent. The `_test.go` files are the spec, and fail until the co
 ```sh
 go test ./...                     # the spec (fails until both packages are done)
 go test -race ./...               # once you write the concurrency tests
+go test -run Simulation -v ./...  # the seeded simulations, skipped until written
 go run .                          # serves on :8080
 ```
 
