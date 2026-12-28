@@ -27,12 +27,21 @@ Point the site at it: in `../../site/.env`, set `PUBLIC_LAB_URL=http://localhost
 ```sh
 fly auth login
 fly launch --no-deploy --copy-config   # keeps fly.toml; pick a unique app name if asked
-fly deploy
-fly certs add lab.kiilu.dev            # then add the DNS records Fly prints, in Cloudflare
+fly deploy --ha=false                  # one machine; Fly's default is two
+fly scale show                         # check that the count is 1
+fly certs add retry-lab.kiilu.dev      # prints the DNS records to add in Cloudflare
+fly certs check retry-lab.kiilu.dev    # once the records are in
 ```
 
-In Cloudflare DNS, add the CNAME for `lab` that `fly certs` asks for, with the proxy **off** (grey cloud) so
-Fly can issue the certificate. After that, pushes to `main` that touch `lab/retry/` deploy automatically
+It has to be one machine: sessions live in memory, so a second machine wouldn't know about them.
+
+In Cloudflare DNS, add the records `fly certs add` prints for `retry-lab`, with the proxy **off** (grey cloud). That
+lets Fly issue the certificate, and lets the rate limiter see each visitor's own address instead of Cloudflare's.
+
+Each lab gets its own name, one level deep (`<lab>-lab.kiilu.dev`): Cloudflare's free certificate doesn't cover
+anything deeper, should a lab ever go behind its proxy.
+
+After that, pushes to `main` that touch `lab/retry/` deploy automatically
 (see `.github/workflows/lab-retry.yml`; add a `FLY_API_TOKEN` secret from `fly tokens create deploy`).
 
 Set a spending alert in the Fly dashboard. Machines stop when idle, so a quiet month should cost little or nothing.
