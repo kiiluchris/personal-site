@@ -1,6 +1,6 @@
 # The lab rule
 
-These labs exist so Chris learns by building. For every lab under `lab/<name>/`:
+Chris designs and writes the core of every lab. The agent supports and reviews. For every lab under `lab/<name>/`:
 
 **Chris writes anything with a decision in it:** algorithms, state, concurrency, consistency,
 failure handling, data models, and client logic such as retries and backoff.
@@ -65,16 +65,19 @@ Chris writes the simulator and the checks: they're full of decisions.
 3. Write tests as the spec. Leave the concurrency and simulation tests as stubs for Chris.
 4. Comments state what must be true and ask questions. They never list the steps.
 
-## While Chris writes
+## Working together
 
-- Act as tutor and reviewer: explain concepts, point out bugs and edge cases, give hints. No solution code
-  unless he asks for it outright.
+- Chris writes the core. The agent doesn't edit those files.
+- Explain freely: language features, the standard library, named algorithms, trade-offs and how real systems
+  do it. Point to a primary source where there is one.
+- Answer questions directly. Leave this lab's own design decisions to Chris, and lay out the options when he asks.
+- Review like a colleague: name the input that breaks the code and the promise it breaks.
 - Don't let a browser simulation or example quietly contain the answer. If one has to, say so.
-- When a part is done, review it, then run a mock walkthrough on it.
+- When a part is done, finish with a design review: the trade-offs, the failure modes, and what would change at scale.
 
 ## Finishing
 
 - Break it before polishing it: get it working, make it fail on purpose, then tidy up.
-- Done means the tests pass (with `-race` in Go), the simulation survives many seeds, it's deployed, and Chris
-  can explain it without looking at the code.
+- Done means the tests pass (with `-race` in Go), the simulation survives many seeds, it's deployed, and the
+  trade-offs are written down.
 - Every part ends with a post of about 200 words on what surprised him, in his words, linking back to the lab.
